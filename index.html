@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131c">
+  <meta name="description" content="CreatorKit helps creators organise content ideas and plan their next videos.">
+  <title>CreatorKit — Creator workspace</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="CreatorKit home">
+        <span class="brand-mark">C</span>
+        <span>Creator<span class="brand-light">Kit</span></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">⌂</span> Overview</a>
+        <a class="nav-link" href="#ideas"><span class="nav-icon">✦</span> Content ideas</a>
+        <a class="nav-link" href="#title-lab"><span class="nav-icon">✎</span> Title lab</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <span class="note-icon">✧</span>
+          <strong>Make ideas happen.</strong>
+          <p>A simple space to plan, organise and create consistently.</p>
+        </div>
+        <span class="version">CREATORKIT · STARTER 0.1</span>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">YOUR CREATOR WORKSPACE</p>
+          <h1>Good ideas deserve a plan.</h1>
+          <p class="subheading">Capture your next idea, then turn it into something real.</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="local-badge"><span></span> Saved on this device</span>
+          <button class="button button-primary" id="top-add-button" type="button">＋ New idea</button>
+        </div>
+      </header>
+
+      <section class="stats-grid" aria-label="Workspace summary">
+        <article class="stat-card"><span class="stat-label">All ideas</span><strong id="total-count">0</strong><span class="stat-caption">Your creative backlog</span></article>
+        <article class="stat-card"><span class="stat-label">In progress</span><strong id="progress-count">0</strong><span class="stat-caption">Ideas you're developing</span></article>
+        <article class="stat-card"><span class="stat-label">Ready to publish</span><strong id="ready-count">0</strong><span class="stat-caption">Almost ready to go</span></article>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel ideas-panel" id="ideas">
+          <div class="panel-heading">
+            <div><p class="eyebrow">IDEA LIBRARY</p><h2>Your content ideas</h2></div>
+            <button class="button button-secondary button-small" id="export-button" type="button">↓ Export</button>
+          </div>
+          <div class="toolbar">
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search your ideas..." aria-label="Search ideas"></label>
+            <select id="status-filter" aria-label="Filter by status">
+              <option value="all">All statuses</option>
+              <option value="Idea">Idea</option>
+              <option value="In progress">In progress</option>
+              <option value="Ready">Ready</option>
+              <option value="Published">Published</option>
+            </select>
+          </div>
+          <div id="idea-list" class="idea-list">
+            <div class="empty-state" id="empty-state">
+              <span class="empty-icon">✧</span>
+              <h3>Your idea library is empty</h3>
+              <p>Add an idea to start building your content pipeline.</p>
+              <button class="button button-primary" id="empty-add-button" type="button">＋ Add your first idea</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="right-column">
+          <section class="panel composer-panel" id="new-idea">
+            <div class="panel-heading">
+              <div><p class="eyebrow">QUICK CAPTURE</p><h2>Save an idea</h2></div>
+              <span class="panel-symbol">✎</span>
+            </div>
+            <form id="idea-form">
+              <label for="idea-title">Idea title</label>
+              <input id="idea-title" name="title" maxlength="100" placeholder="e.g. 5 lessons from..." required>
+              <label for="idea-platform">Platform</label>
+              <select id="idea-platform" name="platform">
+                <option>YouTube</option><option>Instagram</option><option>Shorts</option><option>Other</option>
+              </select>
+              <label for="idea-notes">Notes <span class="optional">OPTIONAL</span></label>
+              <textarea id="idea-notes" name="notes" rows="3" maxlength="600" placeholder="Hook, key points, references..."></textarea>
+              <button class="button button-primary button-full" type="submit">Save to idea library <span>→</span></button>
+              <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+            </form>
+          </section>
+
+          <section class="panel title-panel" id="title-lab">
+            <div class="panel-heading">
+              <div><p class="eyebrow">CREATIVE TOOL</p><h2>Title lab</h2></div>
+              <span class="panel-symbol">✧</span>
+            </div>
+            <p class="tool-description">Get a few title directions from a topic. These are local templates, not AI-generated results.</p>
+            <label for="topic-input">Your video topic</label>
+            <input id="topic-input" maxlength="120" placeholder="Enter a topic...">
+            <button class="button button-secondary button-full" id="generate-button" type="button">Generate title ideas <span>✦</span></button>
+            <div id="title-results" class="title-results" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+      <footer class="footer"><span>CreatorKit is an independent starter project.</span><span>Your ideas stay in this browser on this device.</span></footer>
+    </main>
+  </div>
+
+  <dialog id="edit-dialog" class="edit-dialog">
+    <form id="edit-form" method="dialog">
+      <div class="panel-heading"><div><p class="eyebrow">UPDATE IDEA</p><h2>Edit your idea</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div>
+      <input type="hidden" id="edit-id">
+      <label for="edit-title">Title</label><input id="edit-title" maxlength="100" required>
+      <label for="edit-platform">Platform</label>
+      <select id="edit-platform"><option>YouTube</option><option>Instagram</option><option>Shorts</option><option>Other</option></select>
+      <label for="edit-status">Status</label>
+      <select id="edit-status"><option>Idea</option><option>In progress</option><option>Ready</option><option>Published</option></select>
+      <label for="edit-notes">Notes</label><textarea id="edit-notes" rows="4" maxlength="600"></textarea>
+      <div class="dialog-actions"><button class="button button-secondary" value="cancel">Cancel</button><button class="button button-primary" id="save-edit-button" value="default">Save changes</button></div>
+    </form>
+  </dialog>
+</body>
+</html>
